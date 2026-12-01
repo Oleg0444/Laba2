@@ -1,0 +1,59 @@
+// BookMain.java — задание 3.1: Author и Book
+
+class Author {
+    private String name;
+    private int birthYear;
+
+    public Author(String name, int birthYear) {
+        this.name = name;
+        this.birthYear = birthYear;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getBirthYear() {
+        return birthYear;
+    }
+}
+
+class Book {
+    private String title;
+    private Author author;
+
+    public Book(String title, Author author) {
+        this.title = title;
+        this.author = author;
+    }
+
+    public void setAuthor(Author author) {
+        this.author = author;
+    }
+
+    public Author getAuthor() {
+        return author;
+    }
+
+    public void printInfo() {
+        System.out.println("Книга: \"" + title + "\"");
+        System.out.println("Автор: " + author.getName() + " (" + author.getBirthYear() + " г. р.)");
+    }
+}
+
+public class BookMain {
+    public static void main(String[] args) {
+        Author author = new Author("Александр Пушкин", 1799);
+        Book book = new Book("Евгений Онегин", author);
+
+        System.out.println("Первоначальный автор:");
+        book.printInfo();
+
+        // Демонстрация метода установки автора
+        book.setAuthor(new Author("Николай Гоголь", 1809));
+
+        System.out.println();
+        System.out.println("После замены автора:");
+        book.printInfo();
+    }
+}

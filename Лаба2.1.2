@@ -1,0 +1,51 @@
+public class Octagon {
+    private double innerRadius; // радиус вписанной окружности (апофема)
+
+    // Конструктор по умолчанию
+    public Octagon() {
+        this.innerRadius = 1.0;
+    }
+
+    // Конструктор с параметром
+    public Octagon(double innerRadius) {
+        setInnerRadius(innerRadius);
+    }
+
+    // Установка значения атрибута с проверкой
+    public void setInnerRadius(double innerRadius) {
+        if (innerRadius > 0) {
+            this.innerRadius = innerRadius;
+        } else {
+            System.out.println("Ошибка: радиус должен быть положительным.");
+        }
+    }
+
+    // Получение значения атрибута
+    public double getInnerRadius() {
+        return innerRadius;
+    }
+
+    // Периметр: P = 8 * s = 8 * (2 * r * tan(pi/8))
+    public double calculatePerimeter() {
+        return 8.0 * 2.0 * innerRadius * Math.tan(Math.PI / 8.0);
+    }
+
+    // Площадь: S = P * r / 2 (полупериметр на апофему)
+    public double calculateArea() {
+        return calculatePerimeter() * innerRadius / 2.0;
+    }
+
+    public static void main(String[] args) {
+        Octagon oct1 = new Octagon();          // по умолчанию, r = 1
+        Octagon oct2 = new Octagon(5.0);      // с параметром
+        oct2.setInnerRadius(3.5);             // установка через сеттер
+
+        System.out.println("Восьмиугольник 1 (r = " + oct1.getInnerRadius() + "):");
+        System.out.printf("   периметр = %.4f, площадь = %.4f%n",
+                oct1.calculatePerimeter(), oct1.calculateArea());
+
+        System.out.println("Восьмиугольник 2 (r = " + oct2.getInnerRadius() + "):");
+        System.out.printf("   периметр = %.4f, площадь = %.4f%n",
+                oct2.calculatePerimeter(), oct2.calculateArea());
+    }
+}

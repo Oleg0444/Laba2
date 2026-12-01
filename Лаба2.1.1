@@ -1,0 +1,115 @@
+/**
+ * Задание 1.1. Класс Book (предметная область - книжный магазин).
+ * Атрибуты: название, автор, год издания, цена.
+ */
+public class Main {
+    public static void main(String[] args) {
+        // Книга со значениями по умолчанию
+        Book book1 = new Book();
+        book1.printInfo();
+
+        // Книга со всеми параметрами
+        Book book2 = new Book("Мастер и Маргарита", "М. Булгаков", 1967, 450.0);
+        book2.printInfo();
+
+        // Книга с названием и автором, остальные данные через сеттеры
+        Book book3 = new Book("Затмение", "С. Мийе");
+        book3.setYear(2015);
+        book3.setPrice(620.0);
+        book3.printInfo();
+
+        // Создание новой книги и вывод через геттеры
+        Book book4 = new Book("Мастер и Маргарита", "М. Булгаков", 1967, 450.0);
+        System.out.println("Новая книга \"" + book4.getTitle() + "\", автор: " + book4.getAuthor()
+                + ", год: " + book4.getYear() + ", цена: " + book4.getPrice() + " руб.");
+
+        // Проверка на некорректный год
+        book4.setYear(-100);
+    }
+}
+
+class Book {
+    private String title;   // название книги
+    private String author;  // автор
+    private int year;       // год издания
+    private double price;   // цена в рублях
+
+    // Конструктор без параметров
+    public Book() {
+        this.title = "Без названия";
+        this.author = "Неизвестный автор";
+        this.year = 2020;
+        this.price = 0.0;
+    }
+
+    // Конструктор с названием и автором
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+        this.year = 2020;
+        this.price = 0.0;
+    }
+
+    // Конструктор со всеми параметрами
+    public Book(String title, String author, int year, double price) {
+        this.title = title;
+        this.author = author;
+        if (year >= 1440 && year <= 2026) {
+            this.year = year;
+        } else {
+            this.year = 2020;
+        }
+        if (price > 0) {
+            this.price = price;
+        } else {
+            this.price = 0.0;
+        }
+    }
+
+    // Геттеры и сеттеры
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        if (year > 1440 && year <= 2026) {  // первая печатная книга - после изобретения печатного станка
+            this.year = year;
+        } else {
+            System.out.println("Некорректный год издания: " + year);
+        }
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        if (price > 0) {  // цена не может быть отрицательной
+            this.price = price;
+        } else {
+            System.out.println("Некорректная цена: " + price);
+        }
+    }
+
+    // Вывод информации о книге
+    public void printInfo() {
+        System.out.println("Книга: \"" + title + "\", автор: " + author
+                + ", год: " + year + ", цена: " + price + " руб.");
+    }
+}

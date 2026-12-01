@@ -1,0 +1,78 @@
+// CarMain.java — задание 3.2: Engine, Passenger и Car
+
+import java.util.ArrayList;
+import java.util.List;
+
+class Engine {
+    private int power; // мощность двигателя
+
+    public Engine(int power) {
+        this.power = power;
+    }
+
+    public int getPower() {
+        return power;
+    }
+}
+
+class Passenger {
+    private String name; // имя пассажира
+
+    public Passenger(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+
+class Car {
+    private String model;
+    private Engine engine;
+    private List<Passenger> passengers = new ArrayList<>();
+
+    public Car(String model, Engine engine) {
+        this.model = model;
+        this.engine = engine;
+    }
+
+    public void addPassenger(Passenger passenger) {
+        passengers.add(passenger);
+    }
+
+    public void removePassenger(Passenger passenger) {
+        passengers.remove(passenger);
+    }
+
+    public void displayInfo() {
+        System.out.println("Модель: " + model);
+        System.out.println("Двигатель: " + engine.getPower() + " л.с.");
+        if (passengers.isEmpty()) {
+            System.out.println("В машине нет пассажиров.");
+        } else {
+            System.out.print("Пассажиры:");
+            for (Passenger p : passengers) {
+                System.out.print(" " + p.getName());
+            }
+            System.out.println();
+        }
+    }
+}
+
+public class CarMain {
+    public static void main(String[] args) {
+        Car car = new Car("BMW X5", new Engine(200));
+
+        Passenger passenger1 = new Passenger("Анна");
+        Passenger passenger2 = new Passenger("Пётр");
+
+        car.addPassenger(passenger1);
+        car.addPassenger(passenger2);
+        car.displayInfo();
+
+        car.removePassenger(passenger1);
+        System.out.println("После удаления одного пассажира:");
+        car.displayInfo();
+    }
+}

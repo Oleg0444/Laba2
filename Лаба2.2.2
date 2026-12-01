@@ -1,0 +1,66 @@
+/**
+ * Задание 2.2. Банковский счёт.
+ * Поля: accountNumber (номер счёта - строка), balance (баланс - вещественное число).
+ * Методы: deposit(amount), withdraw(amount), getBalance().
+ * Поля инкапсулированы: доступ только через методы.
+ */
+public class Main {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount("40817810000001234");
+        System.out.println("Счет " + account.getAccountNumber() + " открыт. Баланс: " + account.getBalance());
+
+        account.deposit(1000.0);
+        account.deposit(500.0);
+        account.withdraw(2000.0); // больше, чем на счёте
+        account.withdraw(300.0);
+        account.deposit(-100.0);  // некорректное пополнение
+
+        System.out.println("Текущий баланс счета: " + account.getBalance());
+    }
+}
+
+class BankAccount {
+    private String accountNumber; // номер счёта
+    private double balance;       // баланс - доступ только через deposit/withdraw/getBalance
+
+    // Конструктор: счёт открывается с нулевым балансом
+    public BankAccount(String accountNumber) {
+        this.accountNumber = accountNumber;
+        this.balance = 0.0;
+    }
+
+    // Геттер номера счёта
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    // Добавляет сумму на счёт
+    public void deposit(double amount) {
+        if (amount <= 0) {
+            System.out.println("Ошибка: сумма пополнения должна быть положительной.");
+            return;
+        }
+        balance += amount;
+        System.out.println("Пополнение на " + amount + ". Баланс: " + balance);
+    }
+
+    // Снимает сумму со счёта; проверяет, что снятие не превысит баланс
+    public void withdraw(double amount) {
+        if (amount <= 0) {
+            System.out.println("Ошибка: сумма снятия должна быть положительной.");
+            return;
+        }
+        if (amount > balance) {
+            System.out.println("Ошибка: недостаточно средств. Запрошено " + amount
+                    + ", на счёте " + balance);
+            return;
+        }
+        balance -= amount;
+        System.out.println("Снятие " + amount + ". Баланс: " + balance);
+    }
+
+    // Возвращает текущий баланс
+    public double getBalance() {
+        return balance;
+    }
+}

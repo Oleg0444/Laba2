@@ -1,0 +1,125 @@
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * Задание 2.1. Модель студента.
+ * Поля: name, birthDate, group, studentId, averageScore.
+ * Методы: getAge(), isExcellent(), setAverageScore().
+ */
+public class Student {
+    // Поля класса (инкапсулированы: все private)
+    private String name;         // имя - строка
+    private LocalDate birthDate; // дата рождения - дата
+    private String group;        // группа - строка
+    private int studentId;       // код студента - целое число
+    private double averageScore; // средний балл - число с плавающей точкой
+
+    // Конструктор по умолчанию
+    public Student() {
+        this.name = "Без имени";
+        this.birthDate = LocalDate.of(2005, 1, 1);
+        this.group = "не указана";
+        this.studentId = 0;
+        this.averageScore = 0.0;
+    }
+
+    // Конструктор с параметрами
+    public Student(String name, LocalDate birthDate, String group, int studentId, double averageScore) {
+        this.name = name;
+        this.birthDate = birthDate;
+        this.group = group;
+        this.studentId = studentId;
+        setAverageScore(averageScore); // проверка через сеттер
+    }
+
+    // ------ Геттеры и сеттеры ------
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        if (birthDate != null) {
+            this.birthDate = birthDate;
+        } else {
+            System.out.println("Некорректная дата рождения: " + birthDate);
+        }
+    }
+
+    public String getGroup() {
+        return group;
+    }
+
+    public void setGroup(String group) {
+        this.group = group;
+    }
+
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(int studentId) {
+        this.studentId = studentId;
+    }
+
+    public double getAverageScore() {
+        return averageScore;
+    }
+
+    public void setAverageScore(double averageScore) {
+        if (averageScore >= 0 && averageScore <= 5) { // средний балл от 0 до 5
+            this.averageScore = averageScore;
+        } else {
+            System.out.println("Непоправтимый средний балл: " + averageScore);
+        }
+    }
+
+    // Возраст студента в годах
+    public int getAge() {
+        return Period.between(birthDate, LocalDate.now()).getYears();
+    }
+
+    // Отличник: средний балл строго выше 4.5
+    public boolean isExcellent() {
+        return averageScore > 4.5;
+    }
+
+    // Вывод информации о студенте
+    public void printInfo() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        System.out.println("Студент: " + name + ", дата рождения: " + birthDate.format(formatter)
+                + ", группа: " + group + ", код: " + studentId + ", средний балл: " + averageScore);
+    }
+
+    public static void main(String[] args) {
+        Student student1 = new Student("Иванов Иван", LocalDate.of(2005, 4, 15), "22ИМ-1", 101, 4.5);
+        Student student2 = new Student("Петрова Анна", LocalDate.of(2007, 9, 1), "22ИМ-2", 102, 4.9);
+        Student student3 = new Student(); // по умолчанию
+
+        student1.printInfo();
+        student2.printInfo();
+        student3.printInfo();
+
+        System.out.println();
+        System.out.println("Возраст Иванов Иван: " + student1.getAge() + " лет");
+        System.out.println("Возраст Петрова Анна: " + student2.getAge() + " лет");
+
+        System.out.println();
+        System.out.println("Иванов Иван отличник? " + student1.isExcellent());
+        System.out.println("Петрова Анна отличник? " + student2.isExcellent());
+
+        System.out.println();
+        student1.setAverageScore(4.8);
+        System.out.println("После setAverageScore(4.8): Иванов Иван отличник? " + student1.isExcellent());
+        student1.setAverageScore(7.0);   // некорректное значение
+        student1.setBirthDate(null);     // некорректная дата
+    }
+}
